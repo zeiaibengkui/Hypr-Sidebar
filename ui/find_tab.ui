@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="find_tab">
+    <property name="orientation">vertical</property>
+    <property name="spacing">12</property>
+    <property name="margin-top">16</property>
+    <property name="margin-bottom">16</property>
+    <property name="margin-start">16</property>
+    <property name="margin-end">16</property>
+    <child>
+      <object class="GtkBox" id="find_entry_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+        <child>
+          <object class="GtkEntry" id="find_entry">
+            <property name="placeholder-text">Search pattern...</property>
+            <property name="hexpand">true</property>
+            <property name="activates-default">true</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="find_button">
+            <property name="label">Find</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkBox" id="find_options">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">12</property>
+        <child>
+          <object class="GtkCheckButton" id="regex_check">
+            <property name="label">Regex</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCheckButton" id="case_check">
+            <property name="label">Case sensitive</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkBox" id="find_tool_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+        <property name="halign">start</property>
+        <child>
+          <object class="GtkLabel" id="tool_label">
+            <property name="label">Tool:</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCheckButton" id="rg_radio">
+            <property name="label">rg</property>
+            <property name="active">true</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCheckButton" id="fd_radio">
+            <property name="label">fd</property>
+            <property name="group">rg_radio</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkScrolledWindow" id="find_scroll">
+        <property name="vexpand">true</property>
+        <property name="min-content-height">200</property>
+        <child>
+          <object class="GtkLabel" id="find_result">
+            <property name="label">Search results will appear here...</property>
+            <property name="wrap">true</property>
+            <property name="xalign">0</property>
+            <property name="yalign">0</property>
+            <property name="margin-top">8</property>
+            <property name="margin-bottom">8</property>
+            <property name="margin-start">8</property>
+            <property name="margin-end">8</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

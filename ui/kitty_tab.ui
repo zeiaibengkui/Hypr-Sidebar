@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="kitty_tab">
+    <property name="orientation">vertical</property>
+    <property name="spacing">8</property>
+    <child>
+      <object class="GtkFrame" id="kitty_container">
+        <property name="vexpand">true</property>
+        <property name="label">Terminal</property>
+        <!-- Terminal widget will be added programmatically -->
+      </object>
+    </child>
+  </object>
+</interface>

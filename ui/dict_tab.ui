@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="dict_tab">
+    <property name="orientation">vertical</property>
+    <property name="spacing">12</property>
+    <property name="margin-top">16</property>
+    <property name="margin-bottom">16</property>
+    <property name="margin-start">16</property>
+    <property name="margin-end">16</property>
+    <child>
+      <object class="GtkEntry" id="dict_entry">
+        <property name="placeholder-text">Enter word to lookup...</property>
+        <property name="activates-default">true</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkButton" id="dict_lookup_button">
+        <property name="label">Lookup</property>
+        <property name="halign">center</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkScrolledWindow" id="dict_scroll">
+        <property name="vexpand">true</property>
+        <property name="min-content-height">200</property>
+        <child>
+          <object class="GtkLabel" id="dict_result">
+            <property name="label">Results will appear here...</property>
+            <property name="wrap">true</property>
+            <property name="xalign">0</property>
+            <property name="yalign">0</property>
+            <property name="margin-top">8</property>
+            <property name="margin-bottom">8</property>
+            <property name="margin-start">8</property>
+            <property name="margin-end">8</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

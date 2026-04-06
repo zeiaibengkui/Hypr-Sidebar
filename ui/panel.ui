@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="main_box">
+    <property name="orientation">vertical</property>
+    <property name="spacing">0</property>
+    <child>
+      <object class="GtkBox" id="header_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <property name="margin-start">16</property>
+        <property name="margin-end">16</property>
+        <child>
+          <object class="GtkLabel" id="title_label">
+            <property name="label">Tools</property>
+            <property name="css-classes">title-1</property>
+            <property name="hexpand">true</property>
+            <property name="halign">start</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="exit_button">
+            <property name="icon-name">window-close-symbolic</property>
+            <property name="tooltip-text">Close</property>
+            <property name="css-classes">flat</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkNotebook" id="notebook">
+        <property name="vexpand">true</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkBox" id="footer_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+        <property name="margin-top">8</property>
+        <property name="margin-bottom">12</property>
+        <property name="margin-start">16</property>
+        <property name="margin-end">16</property>
+        <child>
+          <object class="GtkLabel" id="footer_label">
+            <property name="label">Ready</property>
+            <property name="xalign">0</property>
+            <property name="hexpand">true</property>
+            <property name="css-classes">dim-label</property>
+            <property name="wrap">true</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
