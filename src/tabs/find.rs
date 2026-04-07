@@ -1,5 +1,4 @@
 use crate::SharedState;
-use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{Box, Builder, Button, CheckButton, Entry, Label};
 use std::process::Command as StdCommand;

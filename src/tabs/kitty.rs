@@ -1,6 +1,6 @@
 use crate::SharedState;
 use gtk4::prelude::*;
-use gtk4::{Box, Builder, Button, Frame, Label, gio};
+use gtk4::{Box, Builder, Frame, gio};
 use vte4::Terminal;
 use vte4::prelude::*;
 
@@ -29,7 +29,7 @@ pub fn build(state: SharedState) -> Box {
     // Get user's shell and spawn it
     let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/bash".to_string());
     let argv = [shell.as_str()];
-    let _ = terminal.spawn_async(
+    terminal.spawn_async(
         vte4::PtyFlags::empty(),
         None,                                // working_dir
         &argv[..],                           // argv as &[&str]

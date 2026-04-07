@@ -465,8 +465,10 @@ checksum = "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
 name = "linux-desktop-tools-rust"
 version = "0.1.0"
 dependencies = [
+ "glib",
  "gtk4",
  "gtk4-layer-shell",
+ "libc",
  "vte4",
 ]
 

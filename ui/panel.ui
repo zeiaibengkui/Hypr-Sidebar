@@ -35,24 +35,5 @@
         <property name="margin-end">12</property>
       </object>
     </child>
-    <child>
-      <object class="GtkBox" id="footer_box">
-        <property name="orientation">horizontal</property>
-        <property name="spacing">8</property>
-        <property name="margin-top">8</property>
-        <property name="margin-bottom">12</property>
-        <property name="margin-start">16</property>
-        <property name="margin-end">16</property>
-        <child>
-          <object class="GtkLabel" id="footer_label">
-            <property name="label">Ready</property>
-            <property name="xalign">0</property>
-            <property name="hexpand">true</property>
-            <property name="css-classes">dim-label</property>
-            <property name="wrap">true</property>
-          </object>
-        </child>
-      </object>
-    </child>
   </object>
 </interface>

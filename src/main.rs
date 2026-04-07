@@ -4,8 +4,11 @@ mod tabs;
 use gtk4::prelude::*;
 use gtk4::{Application, ApplicationWindow, Box, Builder, Button, Label, Notebook};
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
-use std::cell::RefCell;
+// use libappindicator::{AppIndicator, AppIndicatorStatus};
 use std::rc::Rc;
+use std::cell::{Cell, RefCell};
+
+
 
 pub struct AppState {
     last_command: RefCell<String>,
@@ -22,9 +25,6 @@ impl AppState {
         *self.last_command.borrow_mut() = cmd.to_string();
     }
 
-    fn get_command(&self) -> String {
-        self.last_command.borrow().clone()
-    }
 }
 
 pub type SharedState = Rc<AppState>;
@@ -56,7 +56,6 @@ fn main() {
         let main_box: Box = builder.object("main_box").unwrap();
         let notebook: Notebook = builder.object("notebook").unwrap();
         let exit_button: Button = builder.object("exit_button").unwrap();
-        let footer_label: Label = builder.object("footer_label").unwrap();
         
         // Shared state for tracking last command
         let state = Rc::new(AppState::new());
@@ -83,18 +82,26 @@ fn main() {
             Some(&Label::new(Some("Kitty"))),
         );
         
-        // Update footer when state changes
-        let state_for_timer = state.clone();
-        let footer_for_timer = footer_label.clone();
-        gtk4::glib::timeout_add_seconds_local(1, move || {
-            footer_for_timer.set_text(&state_for_timer.get_command());
-            gtk4::glib::ControlFlow::Continue
+        // Create system tray indicator (disabled due to initialization issues)
+        
+        // Track if window is hidden
+        let is_hidden = Rc::new(Cell::new(false));
+        
+        // Hide on close instead of quitting
+        let window_for_hide = window.clone();
+        let is_hidden_clone = is_hidden.clone();
+        window.connect_close_request(move |_| {
+            window_for_hide.hide();
+            is_hidden_clone.set(true);
+            gtk4::glib::Propagation::Stop
         });
         
-        // Exit button
+        // Exit button - hide to tray
         let window_clone = window.clone();
+        let is_hidden_btn = is_hidden.clone();
         exit_button.connect_clicked(move |_| {
-            window_clone.close();
+            window_clone.hide();
+            is_hidden_btn.set(true);
         });
 
         window.set_child(Some(&main_box));
